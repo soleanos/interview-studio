@@ -10,7 +10,7 @@ ROUNDS=600_000
 AAD=b'interview-studio/payload/v2'
 def b64(b):return base64.b64encode(b).decode('ascii')
 def build(password, destination=ROOT/'dist'):
-    if len(password)<20:raise ValueError('Utilise une phrase de passe longue (20 caractères minimum, idéalement 5 à 6 mots aléatoires).')
+    if len(password)<8:raise ValueError('Utilise un mot de passe de 8 caractères minimum (20+ caractères recommandés).')
     body=re.search(r'<body>(.*?)</body>',(ROOT/'index.html').read_text(encoding='utf-8'),re.S).group(1)
     body=re.sub(r'<script\b[^>]*>.*?</script>','',body,flags=re.S)
     scripts=[(ROOT/p).read_text(encoding='utf-8') for p in ['assets/questions.js','docs/exercises.js','assets/corrections.js','assets/app.js']]
@@ -37,7 +37,7 @@ def build(password, destination=ROOT/'dist'):
     return destination
 if __name__=='__main__':
     print('Interview Studio / Génération du site public chiffré')
-    p=getpass.getpass('Phrase de passe (20 caractères minimum) : ')
+    p=getpass.getpass('Phrase de passe (8 caractères minimum, 20+ recommandés) : ')
     if p!=getpass.getpass('Confirme la phrase de passe : '):raise SystemExit('Les phrases de passe diffèrent.')
     try:out=build(p)
     except ValueError as e:raise SystemExit(str(e))

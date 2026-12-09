@@ -30,8 +30,8 @@ jobs:
         env:
           STUDIO_PASSPHRASE: ${{ secrets.STUDIO_PASSPHRASE }}
         run: |
-          if [ -z "${STUDIO_PASSPHRASE:-}" ] || [ "${#STUDIO_PASSPHRASE}" -lt 20 ]; then
-            echo "::error::Secret STUDIO_PASSPHRASE manquant ou trop court (20 caractères minimum). Ajoute-le dans Settings → Secrets and variables → Actions → STUDIO_PASSPHRASE."
+          if [ -z "${STUDIO_PASSPHRASE:-}" ] || [ "${#STUDIO_PASSPHRASE}" -lt 8 ]; then
+            echo "::error::Secret STUDIO_PASSPHRASE manquant ou trop court (8 caractères minimum). Ajoute-le dans Settings → Secrets and variables → Actions → STUDIO_PASSPHRASE."
             exit 1
           fi
 
