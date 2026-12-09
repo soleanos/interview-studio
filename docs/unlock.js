@@ -112,13 +112,21 @@
     }
   };
 
-  const field = $('#password'), error = $('#gate-error'), button = $('#unlock-button');
+  const field = $('#password'), error = $('#gate-error'), button = $('#unlock-button'), resetVault = $('#reset-vault');
   $('#show-password').onchange = e => { field.type = e.target.checked ? 'text' : 'password'; };
+  resetVault.onclick = () => {
+    if (!confirm('Effacer la sauvegarde locale chiffrée avec l’ancien mot de passe ? Les évaluations non exportées sur ce navigateur seront perdues.')) return;
+    try { localStorage.removeItem(vaultName); } catch {}
+    resetVault.hidden = true;
+    error.textContent = 'Sauvegarde locale réinitialisée. Saisis ton mot de passe pour déverrouiller.';
+    field.focus();
+  };
 
   $('#unlock-form').addEventListener('submit', async e => {
     e.preventDefault();
     if (button.disabled) return;
     error.textContent = '';
+    resetVault.hidden = true;
     button.disabled = true;
     button.textContent = 'Déchiffrement…';
     let pass = field.value;
@@ -138,7 +146,13 @@
       try {
         vault = await createVault(pass);
       } catch {
-        throw Error('Sauvegarde locale inaccessible. Mot de passe modifié ou stockage bloqué : utilise l’ancien mot de passe pour exporter tes données. Aucune donnée n’a été effacée.');
+        let hasOldVault = false;
+        try { hasOldVault = Boolean(localStorage.getItem(vaultName)); } catch {}
+        if (hasOldVault) {
+          resetVault.hidden = false;
+          throw Error('Sauvegarde locale chiffrée avec un ancien mot de passe. Réinitialise la sauvegarde locale ci-dessous pour déverrouiller avec le nouveau mot de passe.');
+        }
+        throw Error('Sauvegarde locale inaccessible (stockage navigateur bloqué).');
       }
     } catch (err) {
       error.textContent = err.message;
