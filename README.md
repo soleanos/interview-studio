@@ -1,8 +1,8 @@
-# Interview Studio · édition Engineering Atlas (v2)
+# Interview Studio (v2)
 
 > Évaluer avec méthode. Recruter avec discernement.
 
-Un outil statique de conduite d'entretiens techniques, inspiré des couleurs et de la hiérarchie éditoriale d'[Engineering Atlas](https://soleanos.github.io/engineering-atlas/about.html). 226 questions, 7 exercices, niveaux Junior/Confirmé/Senior, spécialités, chronomètre, évaluations, notes, historique et exports. Aucun service applicatif, tracking ou CDN. Les familles de polices d'Atlas sont déclarées avec des polices système en secours ; aucun fichier de police n'est distribué.
+Un outil statique de conduite d'entretiens techniques : 226 questions, 7 exercices, niveaux Junior/Confirmé/Senior, spécialités, chronomètre, évaluations, notes, historique et exports. Aucun service applicatif, tracking ou CDN. Les familles de polices sont déclarées avec des polices système en secours ; aucun fichier de police n'est distribué.
 
 ## Démarrer en local (aperçu non protégé)
 
@@ -59,7 +59,7 @@ Pour mettre à jour manuellement : reconstruis avec la même phrase de passe et 
 - Le verrouillage recharge la page après sauvegarde. Attends l'indication de sauvegarde chiffrée avant de fermer l'onglet. Évite les éditions simultanées dans plusieurs onglets (risque d'écrasement de la dernière sauvegarde). Il n'y a pas de synchronisation entre appareils.
 - Les exports Markdown et JSON ne sont pas chiffrés. Conserve-les en sécurité. Exporte tes anciennes évaluations v1 en JSON puis importe-les dans le mode protégé ; pas de migration automatique.
 - Pour changer de phrase de passe, exporte tes évaluations avant reconstruction, puis efface le stockage local chiffré de cette application (clé `interview-studio-v2-vault:<chemin>` dans les outils de développement) et importe sous le nouveau mot de passe. Sans l'ancien mot de passe, les données chiffrées ne sont pas récupérables. Les anciennes copies des bundles publics restent déchiffrables avec l'ancien mot de passe.
-- Pas d'audit cryptographique indépendant. La CSP recruteur autorise les scripts blob générés à partir du bundle authentifié et les styles inline de l'application existante ; ce n'est pas la même CSP stricte qu'Atlas.
+- Pas d'audit cryptographique indépendant. La CSP recruteur autorise les scripts blob générés à partir du bundle authentifié et les styles inline de l'application existante.
 
 ## Organisation
 
