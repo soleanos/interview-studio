@@ -1,0 +1,21 @@
+window.EXERCISES = [
+{id:'code-review',title:'Revue de code Spring',tag:'Java · Spring',duration:8,level:'Tous niveaux',intro:'Une Merge Request propose ce contrôleur pour récupérer un utilisateur. Tu es chargé de la relire avant son intégration.',code:`@RestController
+public class UserController {
+
+    @Autowired
+    private UserRepository repository;
+
+    @GetMapping("/users")
+    public User getUser(@RequestParam Long id) {
+        User user = repository.findById(id).get();
+        System.out.println(user.getEmail());
+        return user;
+    }
+}`,tasks:['Identifie les problèmes ou risques que tu vois.','Propose des améliorations et explique pourquoi.','Quels tests ajouterais-tu ?'],hint:'Tu peux commenter le code à l’oral. Il n’est pas nécessaire de le réécrire intégralement.'},
+{id:'collections',title:'Des identifiants en double',tag:'Java · Collections',duration:4,level:'Tous niveaux',intro:'Une application reçoit une liste d’identifiants. Il faut obtenir les identifiants uniques tout en conservant leur ordre de première apparition.',code:`List<Long> ids = List.of(42L, 7L, 42L, 19L, 7L, 5L);`,tasks:['Quel résultat attends-tu ?','Quelle structure de données ou quel algorithme utiliserais-tu ?','Comment adapterais-tu la solution si l’ordre n’avait plus d’importance ?'],hint:'Une solution en pseudo-code ou en Java suffit.'},
+{id:'sql',title:'Clients et commandes',tag:'SQL · Jointures',duration:6,level:'Tous niveaux',intro:'Tu dois produire un état du nombre de commandes pour chaque client, y compris les clients qui n’ont jamais commandé.',tables:[{name:'client',headers:['id','nom'],rows:[[1,'Paul'],[2,'Marie'],[3,'Thomas']]},{name:'commande',headers:['id','client_id'],rows:[[101,1],[102,1],[103,2]]}],tasks:['Écris une requête qui retourne le nom de chaque client et son nombre de commandes.','Explique le résultat pour Thomas.','Si les tables deviennent très volumineuses, quels éléments vérifierais-tu ?'],hint:'Le dialecte SQL de ton choix est accepté.'},
+{id:'tests',title:'Tester un retrait bancaire',tag:'Tests · Métier',duration:5,level:'Tous niveaux',intro:'Un service permet de retirer de l’argent d’un compte. Le montant doit être strictement positif, le compte doit être actif et le solde ne peut pas devenir négatif.',code:`withdraw(accountId, amount)`,tasks:['Identifie les cas de test prioritaires.','Quels cas limites et erreurs envisages-tu ?','Que se passe-t-il si deux retraits arrivent simultanément ?'],hint:'Il n’est pas demandé d’écrire les tests en code ; explique ce que tu vérifierais.'},
+{id:'diagnostic',title:'Une API devient lente',tag:'Diagnostic · Production',duration:7,level:'Confirmé / Senior',intro:'Depuis le dernier déploiement, une API qui répondait en 200 ms répond en moyenne en 4 secondes. Le nombre d’erreurs augmente et le trafic est stable.',tasks:['Quelles sont tes premières actions ?','Quelles données consulterais-tu pour isoler la cause ?','Comment réduirais-tu l’impact pour les utilisateurs ?','Comment vérifierais-tu la correction ?'],hint:'Il n’y a pas une cause unique imposée. Explicite tes hypothèses et ta démarche.'},
+{id:'batch',title:'Reprendre un batch interrompu',tag:'Spring Batch · Fiabilité',duration:8,level:'Confirmé / Senior',intro:'Un batch doit traiter 1 000 000 de lignes. Après environ 600 000 lignes, il est interrompu par une panne. Une partie des données a déjà été validée en base.',tasks:['Comment déterminer ce qui a réellement été traité ?','Comment reprendre sans retraiter inutilement les données ?','Comment garantir l’absence de doublons ?','Quels tests et indicateurs de supervision ajouterais-tu ?'],hint:'Présente le fonctionnement que tu choisirais et ses limites.'},
+{id:'ai',title:'Relire un correctif généré par IA',tag:'IA · Sécurité · Qualité',duration:7,level:'Tous niveaux',intro:'Un assistant de code propose une modification pour corriger un bug. Il ajoute une dépendance inconnue, modifie plusieurs fichiers non liés et génère un test qui passe. Le développeur affirme que tout est prêt.',tasks:['Quels contrôles effectuerais-tu avant d’accepter ce correctif ?','Comment vérifier la valeur du test proposé ?','Quelles informations éviterais-tu de transmettre à un assistant externe ?','Comment organiserais-tu une nouvelle itération plus sûre ?'],hint:'Aucune connaissance d’un outil IA particulier n’est nécessaire.'}
+];
