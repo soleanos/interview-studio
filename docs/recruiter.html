@@ -1,1 +1,52 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Accès recruteur · Interview Studio</title><link rel="stylesheet" href="style.css"><script defer src="unlock.js"></script></head><body><main class="lock-wrap"><header class="candidate-header"><a class="candidate-brand" href="index.html"><span class="brand-icon">IS</span>Interview Studio</a><div class="actions"><a class="button small" href="index.html">Atelier candidat</a><button type="button" class="button small" id="gate-theme" aria-label="Changer le thème">◐</button></div></header><div class="lock-layout"><section class="lock-intro"><div class="eyebrow">INTERVIEW STUDIO / RECRUTEMENT</div><h1>Évaluer avec méthode.<br>Recruter avec discernement.</h1><p>Un espace de travail privé pour préparer les entretiens, évaluer les compétences et garder une trace des décisions techniques.</p><div class="lock-rule"><b>01</b> Questions ciblées et exercices concrets.</div><div class="lock-rule"><b>02</b> Évaluations enregistrées sur cet appareil.</div><div class="lock-rule"><b>03</b> Déchiffrement uniquement dans le navigateur.</div></section><section class="card stack lock-card"><div class="eyebrow">Accès réservé / 01</div><h2>Déverrouiller le studio</h2><p class="muted">Saisis ta phrase de passe pour accéder aux questions, aux corrigés et aux entretiens.</p><form id="unlock-form" class="stack"><label class="field">Phrase de passe<input id="password" type="password" autocomplete="current-password" required autofocus></label><label class="checkline"><input type="checkbox" id="show-password">Afficher la phrase de passe</label><button class="button primary" id="unlock-button" type="submit">Déverrouiller →</button><p class="error" id="gate-error" role="alert"></p></form><p class="mini muted">AES-256-GCM · Aucun mot de passe transmis. L'espace se verrouille au rechargement.</p></section></div><div class="lock-footer">INTERVIEW STUDIO / Référentiel d'entretien technique</div></main></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Accès recruteur · Interview Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23006E82'/%3E%3Ctext x='32' y='40' font-size='24' font-weight='700' font-family='monospace' text-anchor='middle' fill='%23fff'%3EIS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="unlock.js"></script>
+</head>
+<body>
+  <a class="skip" href="#unlock-form">Aller au formulaire</a>
+  <main class="lock-wrap">
+    <header class="candidate-header">
+      <a class="candidate-brand" href="index.html"><span class="brand-icon">IS</span>Interview Studio</a>
+      <div class="actions">
+        <a class="button small" href="index.html">Atelier candidat</a>
+        <button type="button" class="icon-btn" id="gate-theme" aria-label="Activer le thème sombre">◐</button>
+      </div>
+    </header>
+    <div class="lock-layout">
+      <section class="lock-intro">
+        <div class="eyebrow">INTERVIEW STUDIO / RECRUTEMENT</div>
+        <h1>Évaluer avec méthode.<br>Recruter avec discernement.</h1>
+        <p>Un espace de travail privé pour préparer les entretiens, évaluer les compétences et garder une trace des décisions techniques.</p>
+        <div class="lock-rule"><b>01</b> Questions ciblées et exercices concrets.</div>
+        <div class="lock-rule"><b>02</b> Évaluations enregistrées sur cet appareil.</div>
+        <div class="lock-rule"><b>03</b> Déchiffrement uniquement dans le navigateur.</div>
+      </section>
+      <section class="card stack lock-card">
+        <div class="eyebrow">Accès réservé / 01</div>
+        <h2>Déverrouiller le studio</h2>
+        <p class="muted">Saisis ta phrase de passe pour accéder aux questions, aux corrigés et aux entretiens.</p>
+        <form id="unlock-form" class="stack">
+          <label class="field">Phrase de passe<input id="password" type="password" autocomplete="current-password" required autofocus></label>
+          <label class="checkline"><input type="checkbox" id="show-password"><span>Afficher la phrase de passe</span></label>
+          <button class="button primary" id="unlock-button" type="submit">Déverrouiller →</button>
+          <p class="error" id="gate-error" role="alert"></p>
+        </form>
+        <p class="mini muted">AES-256-GCM · Aucun mot de passe transmis. L'espace se verrouille au rechargement.</p>
+      </section>
+    </div>
+    <footer class="lock-footer">
+      <span>INTERVIEW STUDIO / Référentiel d'entretien technique</span>
+      <span>Chiffrement local AES-256-GCM</span>
+    </footer>
+  </main>
+</body>
+</html>
