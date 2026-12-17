@@ -1,79 +1,77 @@
 window.EXERCISES = [
   {
     id: 'code-review',
-    title: 'Revue de MR · Contrôleur de commandes',
+    title: 'Revue de MR · Contrôleur Spring Boot (ClientController)',
     tag: 'Java · Spring Boot · API',
-    duration: 12,
-    level: 'Confirmé / Senior',
-    intro: 'Une Merge Request expose la consultation, la création et l’annulation de commandes sur un microservice Spring Boot 3. Relis ce contrôleur comme en vraie revue avant mise en production.',
-    codeTitle: 'Merge Request — OrderController.java',
+    duration: 10,
+    level: 'Tous niveaux',
+    intro: 'Une Merge Request propose ce contrôleur REST pour gérer des clients et initier un virement. Relis le code comme en revue d’équipe : identifie les erreurs évidentes comme les risques plus subtils en production.',
+    codeTitle: 'Merge Request — ClientController.java',
     code: `@RestController
-@RequestMapping("/api/v1/orders")
-public class OrderController {
+@RequestMapping("/api/clients")
+public class ClientController {
 
-    private final OrderRepository orderRepository;
-    private final PaymentClient paymentClient;
-    private final Map<String, Integer> cancelAttempts = new HashMap<>();
+    @Autowired
+    private ClientRepository repository;
 
-    public OrderController(OrderRepository orderRepository,
-                           PaymentClient paymentClient) {
-        this.orderRepository = orderRepository;
-        this.paymentClient = paymentClient;
-    }
+    private int requestCount = 0;
 
-    @GetMapping
-    public List<OrderEntity> listOrders(@RequestParam(required = false) String status) {
-        if (status != null) {
-            return orderRepository.findByStatus(status);
-        }
-        return orderRepository.findAll();
+    @GetMapping("/getAll")
+    public List<Client> getAll() {
+        requestCount++;
+        return repository.findAll();
     }
 
     @GetMapping("/{id}")
-    public OrderEntity getOrder(@PathVariable Long id) {
-        return orderRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Order " + id + " not found"));
+    public Client getById(@PathVariable Long id) {
+        return repository.findById(id).get();
     }
 
-    @PostMapping
+    @PostMapping("/create")
+    public Client create(@RequestBody Client client) {
+        return repository.save(client);
+    }
+
+    @GetMapping("/delete/{id}")
+    public void delete(@PathVariable Long id) {
+        repository.deleteById(id);
+    }
+
+    @PutMapping("/{id}")
+    public Client update(
+            @PathVariable Long id,
+            @RequestBody Client client) {
+        return repository.save(client);
+    }
+
+    @GetMapping("/search")
+    public List<Client> search(@RequestParam String name) {
+        return repository.findAll()
+            .stream()
+            .filter(c -> c.getName().contains(name))
+            .toList();
+    }
+
     @Transactional
-    public ResponseEntity<OrderEntity> createOrder(@RequestBody OrderEntity request) {
-        request.setStatus("PENDING");
-        OrderEntity saved = orderRepository.save(request);
-
-        paymentClient.charge(saved.getId(), saved.getTotalAmount(), saved.getCustomerEmail());
-        saved.setStatus("PAID");
-        return ResponseEntity.ok(orderRepository.save(saved));
-    }
-
-    @GetMapping("/{id}/cancel")
-    public ResponseEntity<String> cancelOrder(@PathVariable Long id,
-                                              @RequestParam String reason) {
-        OrderEntity order = orderRepository.findById(id).orElse(null);
-        if (order == null) {
-            return ResponseEntity.ok("Already cancelled");
-        }
-        cancelAttempts.merge(id.toString(), 1, Integer::sum);
-        order.setStatus("CANCELLED");
-        order.setCancelReason(reason);
-        orderRepository.save(order);
-        return ResponseEntity.ok("Cancelled");
+    @PostMapping("/transfer")
+    public void transfer(@RequestBody TransferRequest request) {
+        // Logique métier de virement bancaire
     }
 }`,
     tasks: [
-      'Relève tous les défauts bloquants (sécurité, concurrence, transactions, contrat HTTP, données) et classe-les par criticité.',
-      'Explique ce qui se passe en production sur createOrder() si l’appel au PSP est lent ou si la base échoue après le débit.',
-      'Comment restructurerais-tu ce code (couches, DTO, validation, codes HTTP, autorisations) ?',
-      'Quels tests critiques ajouterais-tu avant d’approuver la MR ?'
+      'Relève tous les problèmes que tu vois (conventions REST, bugs, performances, concurrence, architecture, sécurité).',
+      'Explique comment tu corrigerais les points prioritaires avant de merger la MR.',
+      'Comment organiserais-tu les couches (contrôleur, service, repository, DTO) et la gestion d’erreurs ?',
+      'Quels tests ajouterais-tu pour sécuriser ces endpoints ?'
     ],
-    hint: 'Conduis ta revue comme sur une vraie PR : distingue ce qui est bloquant en prod des améliorations secondaires.'
+    hint: 'Commence par ce qui te saute aux yeux, puis creuse les risques en production. Tu peux commenter à l’oral sans tout réécrire.'
   },
   {
     id: 'collections',
     title: 'Agrégation bancaire · HashMap, concurrence et précision',
     tag: 'Java · Collections · Concurrence',
     duration: 10,
-    level: 'Confirmé / Senior',
+    level: 'Tous niveaux',
     intro: 'Ce composant regroupe les écritures du jour par compte en ignorant les doublons d’identifiant. En production, des montants disparaissent, les totaux dérivent de quelques centimes et le job ralentit fortement au-delà de 100 000 lignes.',
     codeTitle: 'Code en production — LedgerAggregator.java',
     code: `public class LedgerAggregator {
@@ -126,7 +124,7 @@ public class OrderController {
     title: 'Rapport financier SQL · Agrégats faux et lenteur',
     tag: 'SQL · PostgreSQL · Performance',
     duration: 10,
-    level: 'Confirmé / Senior',
+    level: 'Tous niveaux',
     intro: 'Ce rapport doit retourner tous les clients actifs (même sans commande en 2026), leur nombre de commandes confirmées en 2026, le total facturé et le total réellement encaissé. La finance relève des montants gonflés, des clients manquants et un temps d’exécution de 25 s sur 8 millions de lignes.',
     tables: [
       {
@@ -188,7 +186,7 @@ ORDER BY paid_cents DESC;`,
     title: 'Tester un service de virement bancaire',
     tag: 'Tests · Métier · Concurrence',
     duration: 10,
-    level: 'Confirmé / Senior',
+    level: 'Tous niveaux',
     intro: 'Tu reprends ce service de virement entre deux comptes internes. Avant de le faire évoluer, tu dois définir une stratégie de tests solide et identifier les failles métier ou de testabilité présentes dans l’implémentation.',
     codeTitle: 'Code à tester — TransferService.java',
     code: `@Service
