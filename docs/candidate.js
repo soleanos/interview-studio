@@ -42,14 +42,14 @@
       header +
       `<section class="candidate-hero"><div class="eyebrow">Exercice technique · ${esc(ex.tag)}</div><h1>${esc(ex.title)}</h1><p>${esc(ex.intro)}</p><div class="chips spaced"><span class="tag accent">${ex.duration} min indicatives</span><span class="tag">${esc(ex.level)}</span></div></section>` +
       `<section class="card stack">${
-        ex.code
-          ? `<div><div class="section-title"><h2>Code à analyser</h2><button type="button" class="button small no-print" id="copy-code">Copier le code</button></div><pre class="codeblock"><code>${esc(ex.code)}</code></pre></div>`
+        ex.tables
+          ? `<div class="stack">${ex.tables.map(t =>
+              `<div><h3>Table <code>${esc(t.name)}</code></h3><div class="tablewrap spaced"><table><thead><tr>${t.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`
+            ).join('')}</div>`
           : ''
       }${
-        ex.tables
-          ? `<div class="grid two">${ex.tables.map(t =>
-              `<div><h3>${esc(t.name)}</h3><div class="tablewrap spaced"><table><thead><tr>${t.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`
-            ).join('')}</div>`
+        ex.code
+          ? `<div><div class="section-title"><h2>${esc(ex.codeTitle || 'Code à analyser')}</h2><button type="button" class="button small no-print" id="copy-code">Copier</button></div><pre class="codeblock"><code>${esc(ex.code)}</code></pre></div>`
           : ''
       }<h2>À toi de jouer</h2><ol class="tasks">${ex.tasks.map(t => `<li>${esc(t)}</li>`).join('')}</ol><div class="callout"><b>Consigne</b><br>${esc(ex.hint)} Explique ton raisonnement, tes hypothèses et tes choix.</div></section>` +
       `<section class="card spaced no-print"><div class="section-title"><h2>Ton brouillon</h2><span class="tag">Privé · non envoyé</span></div><textarea id="draft" style="min-height:170px" placeholder="Note tes idées ici avant de les présenter…"></textarea><p class="mini muted spaced">Ce brouillon reste dans cette page, n’est pas transmis au recruteur et disparaît si tu la recharges. Tu peux le copier si tu le souhaites.</p><button type="button" class="button small spaced" id="copy-draft">Copier le brouillon</button></section>` +
